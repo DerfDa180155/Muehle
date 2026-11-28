@@ -144,6 +144,10 @@ class Muehle:
             if not self.canTake(x, y):
                 self.take(x, y)
                 taken = True
+                if self.playerTurn == "w":
+                    self.playerPieceCounter[0] -= 1
+                elif self.playerTurn == "b":
+                    self.playerPieceCounter[1] -= 1
 
     def take(self, x, y):
         self.board[y][x] = "o"
