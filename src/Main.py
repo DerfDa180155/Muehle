@@ -100,7 +100,7 @@ class main:
                     newRect.centery = 70
                     self.screen.blit(text, newRect)
 
-                    self.drawInfoText()
+                    self.drawInfoText(self.menu)
                     positions = self.drawBoard(200, 150, 1100, 1100)
                     positionList = [
                         (0, 0), (0, 6), (0, 12),
@@ -145,7 +145,7 @@ class main:
                     newRect.centery = 70
                     self.screen.blit(text, newRect)
 
-                    self.drawInfoText()
+                    self.drawInfoText(self.menu)
                     positions = self.drawBoard(200, 150, 1100, 1100)
                     positionList = [
                         (0, 0), (0, 6), (0, 12),
@@ -237,19 +237,20 @@ class main:
 
         return positions
 
-    def drawInfoText(self):
+    def drawInfoText(self, mode):
         font = pygame.font.Font(pygame.font.get_default_font(), 70)
 
-        if self.muehle.playerTurn == "w":
-            displayText = "whites turn"
-        else:
-            displayText = "blacks turn"
+        if mode == "multiplayer":
+            if self.muehle.playerTurn == "w":
+                displayText = "whites turn"
+            else:
+                displayText = "blacks turn"
 
-        text = font.render(displayText, True, self.headingColor)
-        newRect = text.get_rect()
-        newRect.centerx = self.windowWidth / 2
-        newRect.centery = self.windowHeight - 100
-        self.screen.blit(text, newRect)
+            text = font.render(displayText, True, self.headingColor)
+            newRect = text.get_rect()
+            newRect.centerx = self.windowWidth / 2
+            newRect.centery = self.windowHeight - 100
+            self.screen.blit(text, newRect)
 
     def drawGameOver(self):
         font = pygame.font.Font(pygame.font.get_default_font(), 70)
