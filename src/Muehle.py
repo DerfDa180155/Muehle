@@ -86,8 +86,6 @@ class Muehle:
             for pos in positions:
                 newX = pos[0]
                 newY = pos[1]
-                print(self.board)
-                print(str(pos) + str(self.checkSwap(newX, newY)))
                 if self.checkSwap(newX, newY) and not moved:
                     self.swap(newX, newY)
                     return [newX, newY]
@@ -144,9 +142,9 @@ class Muehle:
             if not self.canTake(x, y):
                 self.take(x, y)
                 taken = True
-                if self.playerTurn == "w":
+                if self.playerTurn == "b":
                     self.playerPieceCounter[0] -= 1
-                elif self.playerTurn == "b":
+                elif self.playerTurn == "w":
                     self.playerPieceCounter[1] -= 1
 
     def take(self, x, y):
@@ -313,6 +311,7 @@ class Muehle:
                     pass
 
     def calcBotMove(self):
+        print(self.playerPieceCounter)
         if self.phase == 0:
             pos = self.placeRandom()
             if self.canTake(pos[0], pos[1]) and self.canTakeAnyPiece():
