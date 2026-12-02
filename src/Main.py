@@ -240,17 +240,20 @@ class main:
     def drawInfoText(self, mode):
         font = pygame.font.Font(pygame.font.get_default_font(), 70)
 
-        if mode == "multiplayer":
+        displayText = ""
+        if mode == "singleplayer":
+            displayText = "temp"
+        else:
             if self.muehle.playerTurn == "w":
                 displayText = "whites turn"
             else:
                 displayText = "blacks turn"
 
-            text = font.render(displayText, True, self.headingColor)
-            newRect = text.get_rect()
-            newRect.centerx = self.windowWidth / 2
-            newRect.centery = self.windowHeight - 100
-            self.screen.blit(text, newRect)
+        text = font.render(displayText, True, self.headingColor)
+        newRect = text.get_rect()
+        newRect.centerx = self.windowWidth / 2
+        newRect.centery = self.windowHeight - 100
+        self.screen.blit(text, newRect)
 
     def drawGameOver(self):
         font = pygame.font.Font(pygame.font.get_default_font(), 70)
