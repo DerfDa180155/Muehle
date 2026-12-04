@@ -242,7 +242,10 @@ class main:
 
         displayText = ""
         if mode == "singleplayer":
-            displayText = str(self.muehle.playerPieceCounter[0]) + " " + str(self.muehle.playerPieceCounter[1])
+            if self.muehle.phase == 0:
+                pass
+            else:
+                displayText = str(self.muehle.playerPieceCounter[0]) + " " + str(self.muehle.playerPieceCounter[1])
         else:
             if self.muehle.playerTurn == "w":
                 displayText = "whites turn"
