@@ -243,9 +243,9 @@ class main:
         displayText = ""
         if mode == "singleplayer":
             if self.muehle.phase == 0:
-                pass
+                displayText = "place a piece\n" + str(9-self.muehle.playerPieceCounterTotal[0]) + " " + str(9-self.muehle.playerPieceCounterTotal[1])
             else:
-                displayText = str(self.muehle.playerPieceCounter[0]) + " " + str(self.muehle.playerPieceCounter[1])
+                displayText = "move a piece\n" + str(self.muehle.playerPieceCounter[0]) + " " + str(self.muehle.playerPieceCounter[1])
         else:
             if self.muehle.playerTurn == "w":
                 displayText = "whites turn"
