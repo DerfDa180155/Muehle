@@ -245,7 +245,7 @@ class main:
             if self.muehle.phase == 0:
                 displayText = "place a piece\n" + str(9-self.muehle.playerPieceCounterTotal[0]) + " " + str(9-self.muehle.playerPieceCounterTotal[1])
             else:
-                displayText = "move a piece\n" + str(self.muehle.playerPieceCounter[0]) + " " + str(self.muehle.playerPieceCounter[1])
+                displayText = "your turn\npieces on the board:\nwhite: " + str(self.muehle.playerPieceCounter[0]) + " black: " + str(self.muehle.playerPieceCounter[1])
         else:
             if self.muehle.playerTurn == "w":
                 displayText = "whites turn"
