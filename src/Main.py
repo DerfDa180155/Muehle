@@ -253,7 +253,10 @@ class main:
                 else:
                     displayText = "blacks turn\n" + str(9-self.muehle.playerPieceCounterTotal[0]) + " " + str(9-self.muehle.playerPieceCounterTotal[1])
             else:
-                pass
+                if self.muehle.playerTurn == "w":
+                    displayText = "whites turn\n" + str(self.muehle.playerPieceCounter[0]) + " " + str(self.muehle.playerPieceCounter[1])
+                else:
+                    displayText = "blacks turn\n" + str(self.muehle.playerPieceCounter[0]) + " " + str(self.muehle.playerPieceCounter[1])
 
         text = font.render(displayText, True, self.headingColor)
         newRect = text.get_rect()
