@@ -249,14 +249,14 @@ class main:
         else:
             if self.muehle.phase == 0:
                 if self.muehle.playerTurn == "w":
-                    displayText = "whites turn\n" + str(9-self.muehle.playerPieceCounterTotal[0]) + " " + str(9-self.muehle.playerPieceCounterTotal[1])
+                    displayText = "whites turn\nwhite: " + str(9-self.muehle.playerPieceCounterTotal[0]) + " black: " + str(9-self.muehle.playerPieceCounterTotal[1])
                 else:
-                    displayText = "blacks turn\n" + str(9-self.muehle.playerPieceCounterTotal[0]) + " " + str(9-self.muehle.playerPieceCounterTotal[1])
+                    displayText = "blacks turn\nwhite: " + str(9-self.muehle.playerPieceCounterTotal[0]) + " black: " + str(9-self.muehle.playerPieceCounterTotal[1])
             else:
                 if self.muehle.playerTurn == "w":
-                    displayText = "whites turn\n" + str(self.muehle.playerPieceCounter[0]) + " " + str(self.muehle.playerPieceCounter[1])
+                    displayText = "whites turn\nwhite: " + str(self.muehle.playerPieceCounter[0]) + " black: " + str(self.muehle.playerPieceCounter[1])
                 else:
-                    displayText = "blacks turn\n" + str(self.muehle.playerPieceCounter[0]) + " " + str(self.muehle.playerPieceCounter[1])
+                    displayText = "blacks turn\nwhite: " + str(self.muehle.playerPieceCounter[0]) + " black: " + str(self.muehle.playerPieceCounter[1])
 
         text = font.render(displayText, True, self.headingColor)
         newRect = text.get_rect()
