@@ -242,14 +242,16 @@ class main:
 
         displayText = ""
         if mode == "singleplayer":
-            if self.muehle.phase == 0:
-                if self.muehle.takeMove:
-                    displayText = "take a piece\n"
-                else:
-                    displayText = "place a piece\n"
-                displayText += str(9-self.muehle.playerPieceCounterTotal[0]) + " " + str(9-self.muehle.playerPieceCounterTotal[1])
+            displayText = "your turn\n"
+            if self.muehle.takeMove:
+                displayText += "take a piece\n"
             else:
-                displayText = "your turn\npieces on the board:\nwhite: " + str(self.muehle.playerPieceCounter[0]) + " black: " + str(self.muehle.playerPieceCounter[1])
+                displayText += "place a piece\n"
+
+            if self.muehle.phase == 0:
+                displayText += "white: " + str(9-self.muehle.playerPieceCounterTotal[0]) + " black: " + str(9-self.muehle.playerPieceCounterTotal[1])
+            else:
+                displayText += "white: " + str(self.muehle.playerPieceCounter[0]) + " black: " + str(self.muehle.playerPieceCounter[1])
         else:
             if self.muehle.playerTurn == "w":
                 displayText = "whites turn\n"
