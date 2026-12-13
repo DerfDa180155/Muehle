@@ -246,12 +246,12 @@ class main:
             if self.muehle.takeMove:
                 displayText += "take a piece\n"
             else:
-                displayText += "place a piece\n"
-
-            if self.muehle.phase == 0:
-                displayText += "white: " + str(9-self.muehle.playerPieceCounterTotal[0]) + " black: " + str(9-self.muehle.playerPieceCounterTotal[1])
-            else:
-                displayText += "white: " + str(self.muehle.playerPieceCounter[0]) + " black: " + str(self.muehle.playerPieceCounter[1])
+                if self.muehle.phase == 0:
+                    displayText += "place a piece\n"
+                    displayText += "white: " + str(9-self.muehle.playerPieceCounterTotal[0]) + " black: " + str(9-self.muehle.playerPieceCounterTotal[1])
+                else:
+                    displayText += "move a piece\n"
+                    displayText += "white: " + str(self.muehle.playerPieceCounter[0]) + " black: " + str(self.muehle.playerPieceCounter[1])
         else:
             if self.muehle.playerTurn == "w":
                 displayText = "whites turn\n"
@@ -261,12 +261,12 @@ class main:
             if self.muehle.takeMove:
                 displayText += "take a piece\n"
             else:
-                displayText += "place a piece\n"
-
-            if self.muehle.phase == 0:
-                displayText += "white: " + str(9-self.muehle.playerPieceCounterTotal[0]) + " black: " + str(9-self.muehle.playerPieceCounterTotal[1])
-            else:
-                displayText += "white: " + str(self.muehle.playerPieceCounter[0]) + " black: " + str(self.muehle.playerPieceCounter[1])
+                if self.muehle.phase == 0:
+                    displayText += "place a piece\n"
+                    displayText += "white: " + str(9-self.muehle.playerPieceCounterTotal[0]) + " black: " + str(9-self.muehle.playerPieceCounterTotal[1])
+                else:
+                    displayText += "move a piece\n"
+                    displayText += "white: " + str(self.muehle.playerPieceCounter[0]) + " black: " + str(self.muehle.playerPieceCounter[1])
 
         text = font.render(displayText, True, self.headingColor)
         newRect = text.get_rect()
