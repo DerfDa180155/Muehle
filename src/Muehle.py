@@ -147,6 +147,13 @@ class Muehle:
                 elif self.playerTurn == "w":
                     self.playerPieceCounter[1] -= 1
 
+    def detectBestTake(self):
+        bsetScore = -1
+        for y in range(len(self.board)):
+            for x in range(len(self.board[0])):
+                if self.board[y][x] == "w":
+                    pass
+
     def take(self, x, y):
         self.board[y][x] = "o"
 
