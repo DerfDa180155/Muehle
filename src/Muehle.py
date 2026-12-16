@@ -148,11 +148,16 @@ class Muehle:
                     self.playerPieceCounter[1] -= 1
 
     def detectBestTake(self):
-        bsetScore = -1
+        bestScore = -1
+        pos = (-1, -1)
         for y in range(len(self.board)):
             for x in range(len(self.board[0])):
                 if self.board[y][x] == "w":
-                    pass
+                    bestScore = 1
+                    pos = (x, y)
+
+        if bestScore != -1:
+            self.take(pos[0], pos[1])
 
     def take(self, x, y):
         self.board[y][x] = "o"
