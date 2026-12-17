@@ -327,7 +327,7 @@ class Muehle:
         if self.phase == 0:
             pos = self.placeRandom()
             if self.canTake(pos[0], pos[1]) and self.canTakeAnyPiece():
-                self.takeRandom()
+                self.detectBestTake()
             self.togglePlayerTurn()
             if self.playerPieceCounterTotal == [9, 9]:
                 self.phase = 1
@@ -335,5 +335,5 @@ class Muehle:
             pos = self.moveRandom()
             if self.canTake(pos[0], pos[1]) and self.canTakeAnyPiece():
                 if not self.isGameOver():
-                    self.takeRandom()
+                    self.detectBestTake()
             self.togglePlayerTurn()
