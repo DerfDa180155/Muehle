@@ -153,11 +153,15 @@ class Muehle:
         for y in range(len(self.board)):
             for x in range(len(self.board[0])):
                 if self.board[y][x] == "w":
-                    bestScore = 1
-                    pos = (x, y)
+                    temp = 1
+                    if temp > bestScore:
+                        bestScore = temp
+                        pos = (x, y)
 
         if bestScore != -1:
             self.take(pos[0], pos[1])
+
+        return pos
 
     def take(self, x, y):
         self.board[y][x] = "o"
