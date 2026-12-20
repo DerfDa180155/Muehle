@@ -148,7 +148,12 @@ class Muehle:
                     self.playerPieceCounter[1] -= 1
 
     def pieceScore(self, x, y):
-        return 1
+        score = 0
+
+        if self.canTake(x, y):
+            score = -1
+
+        return score
 
     def detectBestTake(self):
         bestScore = -1
